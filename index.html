@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="Quán Cơm Quê (by Én)"><meta property="og:description" content="Game nấu ăn 3D quán cơm Việt Nam"><title>Quán Cơm Quê (by Én)</title>
+<meta property="og:title" content="Bếp by Én"><meta property="og:description" content="Game nấu ăn 3D quán cơm Việt Nam"><title>Bếp by Én</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a8281e"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bếp by Én">
 <meta name="claude:search" content="Game nấu ăn 3D về một quán cơm Việt Nam. Người chơi nhận order, lấy nguyên liệu, rửa, cắt, nấu, bày món và phục vụ khách. Có cửa hàng trang trí và chọn đầu bếp.">
 <meta name="claude:search" content="Game nấu ăn 3D trong một quán ăn phong cách Việt Nam. Chọn đầu bếp, nhận order, mua nguyên liệu, rửa, nấu, bưng món, tính tiền và rửa bát. Vietnamese cooking restaurant game.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Lobster&display=swap" rel="stylesheet">
@@ -1262,5 +1266,14 @@ deco.children.filter(m=>{const a=m.geometry&&m.geometry.parameters;return a&&a.w
 [-.28,.28].forEach(d=>C(fine,.04,.045,.85,WOOD,x,.98,z+d));B(fine,.12,.2,.68,col,x,1.34,z);B(fine,.1,.09,.6,col,x,1.02,z);[-.1,.1].forEach(d=>B(fine,.05,.3,.07,c>1?GOLD:WOOD,x,1.16,z+d,false));
 if(c>2)S_(fine,.09,GOLD,x,1.52,z,false)})};
 const d5=decorate;decorate=()=>{d5();paint()};paint()}
+</script>
+<script>
+// cài game như app: lưu file để mở nhanh, chơi offline, và nút cài trên màn hình đầu
+{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+const installed=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
+if(!installed){let ev=null;const b=document.createElement('button');b.className='g';b.textContent='📲 Cài app Bếp by Én';document.getElementById('shopbtn').after(b);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>b.remove());
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;return}
+document.getElementById('msg').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'iPhone/iPad: mở bằng Safari, bấm nút Chia sẻ rồi chọn "Thêm vào MH chính"':'Mở menu trình duyệt rồi chọn "Cài đặt ứng dụng" hoặc "Thêm vào màn hình chính"'}}}
 </script>
 </body></html>
